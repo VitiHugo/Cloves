@@ -100,7 +100,7 @@ export function createMidi({ dialog, onNote, onStroke, onActivity, onChange }: M
 
   function monitorError() {
     monitorToggle.checked = false;
-    monitorStatus.textContent = 'O som do Clovis não iniciou. Você pode continuar usando o MIDI.';
+    monitorStatus.textContent = 'O som do Cloves não iniciou. Você pode continuar usando o MIDI.';
   }
 
   function receive(event: MIDIMessageEvent) {
@@ -215,7 +215,7 @@ export function createMidi({ dialog, onNote, onStroke, onActivity, onChange }: M
   async function requestAccess() {
     if (requesting) return;
     if (typeof navigator.requestMIDIAccess !== 'function') {
-      setStatus('Este navegador não oferece Web MIDI. Abra o Clovis diretamente no Chrome para conectar.');
+      setStatus('Este navegador não oferece Web MIDI. Abra o Cloves diretamente no Chrome para conectar.');
       return;
     }
 
@@ -229,7 +229,7 @@ export function createMidi({ dialog, onNote, onStroke, onActivity, onChange }: M
     } catch (error) {
       const denied = error instanceof DOMException && ['NotAllowedError', 'SecurityError'].includes(error.name);
       setStatus(denied
-        ? 'A permissão de MIDI não foi concedida. Confira as permissões deste site no navegador ou abra o Clovis diretamente no Chrome.'
+        ? 'A permissão de MIDI não foi concedida. Confira as permissões deste site no navegador ou abra o Cloves diretamente no Chrome.'
         : 'Não foi possível iniciar o MIDI. Verifique a conexão e tente novamente.', true);
     } finally {
       requesting = false;
@@ -267,7 +267,7 @@ export function createMidi({ dialog, onNote, onStroke, onActivity, onChange }: M
   confirm.addEventListener('click', () => {
     if (!tested || attached?.state !== 'connected') return;
     confirmed = attached;
-    onChange(`${portLabel(confirmed)} conectado ao Clovis.`);
+    onChange(`${portLabel(confirmed)} conectado ao Cloves.`);
     dialog.close();
   });
   disconnect.addEventListener('click', () => {

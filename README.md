@@ -1,8 +1,8 @@
-# Clovis — Laboratório de Harmonia
+# Cloves — Laboratório de Harmonia
 
-O **Clovis** é uma aplicação web interativa para estudar leitura musical, acordes e harmonia. A prática combina partitura, áudio, exercícios com correção imediata e, quando disponível, entrada por controlador MIDI.
+O **Cloves** é uma aplicação web interativa para estudar leitura musical, acordes e harmonia. A prática combina partitura, áudio, exercícios com correção imediata e, quando disponível, entrada por controlador MIDI.
 
-![Tela de exercícios de acordes e inversões do Clovis](docs/images/clovis-home.jpg)
+![Tela de exercícios de acordes e inversões do Cloves](docs/images/cloves-home.jpg)
 
 ## O que dá para praticar
 
@@ -60,7 +60,7 @@ A integração usa a Web MIDI API. A disponibilidade depende do navegador, do si
 
 ## Publicação
 
-O arquivo `.openai/hosting.json` contém o identificador do Site privado Clovis usado na hospedagem atual. Se este código for publicado como um Site diferente, atualize o identificador para o novo projeto. O arquivo não é necessário para executar o Clovis localmente.
+O arquivo `.openai/hosting.json` contém o identificador do Site privado Cloves usado na hospedagem atual. Se este código for publicado como um Site diferente, atualize o identificador para o novo projeto. O arquivo não é necessário para executar o Cloves localmente.
 
 ## Documentação
 

@@ -15,7 +15,8 @@ interface HarmonyOptions {
   midiConnected: () => boolean;
 }
 
-const storageKey = 'clovis-harmony-progress';
+const storageKey = 'cloves-harmony-progress';
+const previousStorageKey = 'clovis-harmony-progress';
 type Screen = 'example' | 'round' | 'summary';
 
 export function createHarmony({ main, audioButton, redraw, stopSound, midiConnected }: HarmonyOptions) {
@@ -23,7 +24,7 @@ export function createHarmony({ main, audioButton, redraw, stopSound, midiConnec
   let previous = phases.map(() => '');
   let best = phases.map<number | null>(() => null);
   try {
-    const data = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+    const data = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem(previousStorageKey) ?? '{}');
     if (Number.isInteger(data.phase) && phases[data.phase]) phase = data.phase;
     if (Array.isArray(data.previous)) previous = previous.map((_, i) => typeof data.previous[i] === 'string' ? data.previous[i] : '');
     if (Array.isArray(data.best)) best = best.map((_, i) =>
@@ -48,7 +49,10 @@ export function createHarmony({ main, audioButton, redraw, stopSound, midiConnec
   const finished = () => answer !== null;
   const requiresGroup = () => screen === 'round' && !finished() && Boolean(current().sequence);
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ phase, best, previous })); } catch { /* The current session can continue. */ }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ phase, best, previous }));
+      localStorage.removeItem(previousStorageKey);
+    } catch { /* The current session can continue. */ }
   }
 
   function cancelMidi() {

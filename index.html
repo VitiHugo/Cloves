@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6fa">
+  <meta name="description" content="Aprenda a ler acordes, inversões e armaduras de clave com pauta, áudio e exercícios interativos.">
+  <title>Clovis — Laboratório de harmonia</title>
+  <link rel="icon" href="/clave.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Ir para a prática</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#inversoes" aria-label="Clovis, início">
+        <span class="brand-mark"><img src="/clave.svg" alt="" width="36" height="36"></span>
+        <span class="brand-wordmark">
+          <span class="brand-title"><strong>Clovis</strong><span id="midi-indicator" class="midi-indicator" title="MIDI desconectado" aria-hidden="true"></span></span>
+          <span class="brand-subtitle">Laboratório de harmonia</span>
+        </span>
+      </a>
+      <div class="navigation">
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-controls="nav" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" aria-hidden="true"><path class="nav-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="nav-close" d="m6 6 12 12M18 6 6 18"/></svg>
+          <span>Menu</span>
+        </button>
+        <nav id="nav" class="nav" aria-label="Seções do laboratório" hidden></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell main" tabindex="-1"></main>
+  <dialog id="midi-dialog" class="midi-dialog" aria-labelledby="midi-title">
+    <div class="midi-dialog-heading">
+      <div>
+        <h2 id="midi-title">Testar conexão MIDI</h2>
+        <p>Selecione a entrada do instrumento e toque uma tecla para conferir o sinal.</p>
+      </div>
+      <button type="button" class="midi-close" data-close-midi aria-label="Fechar teste MIDI" autofocus>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="midi-ports" hidden>
+      <label class="field-label" for="midi-input">Entrada MIDI</label>
+      <div class="select-wrap midi-select">
+        <select id="midi-input"></select>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="midi-test" id="midi-test" role="status" aria-live="polite" aria-atomic="true">
+        <span id="midi-test-note" class="midi-test-note" hidden></span>
+        <p id="midi-test-message">Aguardando uma nota.</p>
+      </div>
+      <label class="midi-monitor"><input type="checkbox" id="midi-monitor"> Ouvir as teclas pelo Clovis</label>
+      <p id="midi-monitor-status" class="midi-message" role="status"></p>
+    </div>
+    <p id="midi-status" class="midi-message" role="status"></p>
+    <div class="midi-actions">
+      <button type="button" class="button button-quiet" id="midi-disconnect" hidden>Desconectar</button>
+      <div class="midi-confirm-actions">
+        <button type="button" class="button button-secondary" id="midi-retry" hidden>Tentar novamente</button>
+        <button type="button" class="button button-secondary" data-close-midi>Cancelar</button>
+        <button type="button" class="button button-primary" id="midi-confirm" disabled>Confirmar conexão</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="midi-notice" class="sr-only" role="status"></div>
+  <div id="audio-status" class="audio-status" role="status" aria-live="polite"></div>
+  <noscript>Ative o JavaScript para usar a pauta interativa, ouvir os acordes e responder aos exercícios.</noscript>
+  <script type="module" src="/src/app.ts"></script>
+</body>
+</html>
